@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" role="img" aria-labelledby="title description">
+  <title id="title">SoCShield verification flow</title>
+  <desc id="description">RTL under test feeds an independent policy reference. Four checking lanes follow: simulation testbenches, k-induction formal safety, liveness under fairness, and negative controls that must fail. Outcomes are 539 simulated operations, 15 formal jobs, 5 liveness proofs and 13 of 13 rejected faulty designs. GitHub Actions runs scripts/verify_linux.sh with 47 checks on every push.</desc>
+  <defs>
+    <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#137c79"/></marker>
+    <marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#b4532a"/></marker>
+    <marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#6c7d8d"/></marker>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;fill:#172d42}
+      .card{font-size:19px;font-weight:700}
+      .body{font-size:15px}
+      .small{font-size:14px;fill:#526579}
+      .label{font-size:14px;font-weight:700;letter-spacing:1px}
+      .mono{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:14px}
+      .pass{fill:none;stroke:#137c79;stroke-width:3;marker-end:url(#teal)}
+      .fail{fill:none;stroke:#b4532a;stroke-width:3;marker-end:url(#orange)}
+      .ci{fill:none;stroke:#6c7d8d;stroke-width:2;stroke-dasharray:6 5;marker-end:url(#gray)}
+    </style>
+  </defs>
+  <rect width="1400" height="900" fill="#ffffff"/>
+
+  <text x="48" y="57" font-size="35" font-weight="700">SoCShield verification flow</text>
+  <text x="48" y="91" font-size="19" fill="#526579">RTL under test, an independent policy reference, four checking lanes and their outcomes</text>
+  <rect x="1150" y="35" width="202" height="37" rx="18" fill="#eef3f7"/>
+  <text x="1251" y="59" text-anchor="middle" class="label">VERIFICATION</text>
+
+  <text x="48" y="142" class="label" fill="#285b91">1  DESIGN UNDER TEST</text>
+  <text x="392" y="142" class="label" fill="#285b91">2  INDEPENDENT REFERENCE</text>
+  <text x="706" y="142" class="label" fill="#285b91">3  CHECKING METHODS</text>
+  <text x="1090" y="142" class="label" fill="#285b91">4  OUTCOMES</text>
+
+  <!-- Column 1: design under test -->
+  <rect x="48" y="160" width="300" height="452" rx="18" fill="#f3f7fc" stroke="#9db5d0" stroke-width="1.5"/>
+  <text x="68" y="186" class="label" fill="#285b91">RTL UNDER TEST (rtl/)</text>
+  <text x="68" y="232" class="mono">firewall.sv</text>
+  <text x="68" y="252" class="small">static enforcement core</text>
+  <text x="68" y="296" class="mono">firewall_update.sv</text>
+  <text x="68" y="316" class="small">stop-and-program or inactive bank</text>
+  <text x="68" y="360" class="mono">peripherals/firewall_mmio.sv</text>
+  <text x="68" y="380" class="small">trusted configuration interface</text>
+  <text x="68" y="424" class="mono">peripherals/dma_engine.sv</text>
+  <text x="68" y="444" class="small">untrusted DMA-like peripheral</text>
+  <text x="68" y="488" class="mono">soc/shared_sram.sv</text>
+  <text x="68" y="508" class="small">shared SRAM arbitration</text>
+  <text x="68" y="552" class="mono">soc/soc_top.sv</text>
+  <text x="68" y="572" class="small">integrated RISC-V system</text>
+
+  <!-- Column 2: independent reference -->
+  <rect x="392" y="160" width="270" height="452" rx="18" fill="#f6f8fa" stroke="#a1afbc" stroke-width="1.5"/>
+  <text x="412" y="186" class="label" fill="#285b91">INDEPENDENT REFERENCE</text>
+  <rect x="408" y="204" width="238" height="118" rx="12" fill="#ffffff" stroke="#9db5d0" stroke-width="1.5"/>
+  <text x="424" y="232" class="mono">firewall_properties.svh</text>
+  <text x="424" y="254" class="small">Reverse-order policy match</text>
+  <text x="424" y="274" class="small">Lowest-index priority kept</text>
+  <text x="424" y="296" class="small">Transaction reference state</text>
+  <rect x="408" y="336" width="238" height="118" rx="12" fill="#ffffff" stroke="#9db5d0" stroke-width="1.5"/>
+  <text x="424" y="364" class="mono">update_properties.svh</text>
+  <text x="424" y="386" class="small">Abstract active bank, from acks</text>
+  <text x="424" y="406" class="small">Bank steering checked by acks</text>
+  <rect x="408" y="468" width="238" height="118" rx="12" fill="#ffffff" stroke="#9db5d0" stroke-width="1.5"/>
+  <text x="424" y="496" class="mono">tb/tb_system.sv</text>
+  <text x="424" y="518" class="small">Independent policy scoreboard</text>
+  <text x="424" y="540" class="small">Checks each forwarded payload</text>
+
+  <!-- Column 3: checking lanes -->
+  <rect x="706" y="160" width="340" height="104" rx="14" fill="#ffffff" stroke="#137c79" stroke-width="2"/>
+  <text x="726" y="186" class="label" fill="#137c79">SIMULATION TESTBENCHES</text>
+  <text x="726" y="212" class="mono">tb_firewall, tb_system, tb_update</text>
+  <text x="726" y="234" class="body">soc: tb_mmio, tb_dma, tb_shared</text>
+  <text x="726" y="256" class="small">512 generated requests, seed 51c0ffee</text>
+
+  <rect x="706" y="276" width="340" height="104" rx="14" fill="#ffffff" stroke="#137c79" stroke-width="2"/>
+  <text x="726" y="302" class="label" fill="#137c79">FORMAL SAFETY · K-INDUCTION</text>
+  <text x="726" y="328" class="mono">firewall.sby: prove depth 4</text>
+  <text x="726" y="350" class="mono">update.sby: prove depth 6</text>
+  <text x="726" y="372" class="small">Plus bmc, cover, and integration jobs</text>
+
+  <rect x="706" y="392" width="340" height="104" rx="14" fill="#ffffff" stroke="#137c79" stroke-width="2"/>
+  <text x="726" y="418" class="label" fill="#137c79">LIVENESS UNDER FAIRNESS</text>
+  <text x="726" y="444" class="mono">live/live.sby (suprove engine)</text>
+  <text x="726" y="466" class="body">Memory and requester make progress</text>
+  <text x="726" y="488" class="small">Claims: firewall never blocks indefinitely</text>
+
+  <rect x="706" y="508" width="340" height="104" rx="14" fill="#fdf1ec" stroke="#b4532a" stroke-width="2"/>
+  <text x="726" y="534" class="label" fill="#b4532a">NEGATIVE CONTROLS · MUST FAIL</text>
+  <text x="726" y="556" class="body">9 mutant designs, 4 liveness harnesses</text>
+  <text x="726" y="578" class="mono">deny_bypass · early_drain_stop</text>
+  <text x="726" y="600" class="small">address_alias · response_owner</text>
+
+  <!-- Arrows: DUT to reference, reference to lanes, lanes to outcomes -->
+  <path d="M348 386H392" class="pass"/>
+  <path d="M662 212H706" class="pass"/>
+  <path d="M662 328H706" class="pass"/>
+  <path d="M662 444H706" class="pass"/>
+  <path d="M662 560H706" class="fail"/>
+  <path d="M1046 212H1090" class="pass"/>
+  <path d="M1046 328H1090" class="pass"/>
+  <path d="M1046 444H1090" class="pass"/>
+  <path d="M1046 560H1090" class="fail"/>
+
+  <!-- Column 4: outcomes -->
+  <rect x="1090" y="160" width="262" height="104" rx="14" fill="#eaf7f5" stroke="#137c79" stroke-width="2"/>
+  <text x="1110" y="186" class="label" fill="#137c79">SYSTEM RUN</text>
+  <text x="1110" y="212" class="body">539 operations accepted</text>
+  <text x="1110" y="234" class="small">536 completed, 3 reset-abandoned</text>
+  <text x="1110" y="256" class="small">209 reached memory, 329 denied</text>
+
+  <rect x="1090" y="276" width="262" height="104" rx="14" fill="#eaf7f5" stroke="#137c79" stroke-width="2"/>
+  <text x="1110" y="302" class="label" fill="#137c79">FORMAL JOBS</text>
+  <text x="1110" y="328" class="body">15 jobs PASS</text>
+  <text x="1110" y="350" class="small">prove: unbounded induction</text>
+  <text x="1110" y="372" class="small">bmc 12/24 and cover 24/32 cycles</text>
+
+  <rect x="1090" y="392" width="262" height="104" rx="14" fill="#eaf7f5" stroke="#137c79" stroke-width="2"/>
+  <text x="1110" y="418" class="label" fill="#137c79">LIVENESS</text>
+  <text x="1110" y="444" class="body">5 of 5 proofs PASS</text>
+  <text x="1110" y="466" class="small">Under 3 fairness assumptions</text>
+
+  <rect x="1090" y="508" width="262" height="104" rx="14" fill="#fdf1ec" stroke="#b4532a" stroke-width="2"/>
+  <text x="1110" y="534" class="label" fill="#b4532a">NEGATIVE CONTROLS</text>
+  <text x="1110" y="560" class="body">13 of 13 rejected</text>
+  <text x="1110" y="582" class="small">Each must fail its own check</text>
+
+  <!-- CI box -->
+  <rect x="48" y="650" width="1304" height="84" rx="14" fill="#ffffff" stroke="#6c7d8d" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <path d="M400 650V614" class="ci"/>
+  <text x="72" y="680" class="label" fill="#526579">CI · GITHUB ACTIONS</text>
+  <rect x="300" y="664" width="250" height="28" rx="14" fill="#eef3f7"/>
+  <text x="425" y="683" text-anchor="middle" class="small">push · pull_request · manual</text>
+  <text x="72" y="712" class="body">verify.yml on ubuntu-24.04 runs scripts/verify_linux.sh: 47 checks</text>
+  <text x="72" y="728" class="small">Pinned OSS CAD Suite 2026-10-29, archive SHA-256 checked before use</text>
+
+  <!-- Limits -->
+  <rect x="48" y="758" width="1304" height="92" rx="14" fill="#fff5e9" stroke="#c98134" stroke-width="1.5"/>
+  <text x="72" y="786" class="label" fill="#98601f">LIMITS</text>
+  <text x="72" y="810" class="body">Covers one clock and the sole memory path. Not established: SoC-wide security, controller authenticity, other access paths, physical attack resistance.</text>
+  <text x="72" y="832" class="small">Formal model omits CPU, interconnect, ECC, caches and memory devices. Synthesis is generic, so there is no mapped timing or power result.</text>
+
+  <text x="48" y="878" class="small">Derived from README.md, docs/verification.md, scripts/verify_linux.sh, .github/workflows/verify.yml, formal/*.sby and formal/live/live.sby.</text>
+</svg>
