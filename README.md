@@ -2,7 +2,7 @@
 
 ## Integrated RISC-V system
 
-The project now includes a pinned PicoRV32 CPU executing compiled RV32I firmware, a trusted configuration interface, a DMA-like peripheral, and shared SRAM arbitration. Start with [the integrated results](docs/integration/results.md), [architecture](docs/integration/architecture.md), [reproduction instructions](docs/integration/reproduce.md), and [student walkthrough](docs/integration/student-guide.md).
+The project now includes a pinned PicoRV32 CPU executing compiled RV32I firmware, a trusted configuration interface, a DMA-like peripheral, and shared SRAM arbitration. Start with [the integrated results](docs/integration/results.md), [architecture](docs/integration/architecture.md), [reproduction instructions](docs/integration/reproduce.md), and [implementation walkthrough](docs/integration/walkthrough.md).
 
 ![SoCShield system architecture](docs/integration/figures/system-architecture.svg)
 
@@ -45,6 +45,10 @@ Start with [the specification](docs/spec.md), [verification scope](docs/verifica
 - `scripts/render_evidence.py`: independently audits the real VCD handshakes and renders trace excerpts.
 - `scripts/package.py`: checks that proof inputs match the distributed source and creates a compact archive with a checksum manifest.
 - `build/`: generated logs, traces, metrics, source hashes, and formal status files.
+
+## Reproduce on Linux
+
+With OSS CAD Suite release **2026-10-29** on `PATH`, run `bash scripts/verify_linux.sh` from the project root. It runs the component simulations, all firewall, update and integration formal jobs, liveness proofs under stated fairness assumptions, and thirteen deliberately broken designs or harnesses, which must each be rejected. GitHub Actions runs the same script on every push (`.github/workflows/verify.yml`). The firmware-level SoC run is not included because it also needs the RISC-V compiler.
 
 ## Reproduce on Windows
 

@@ -104,7 +104,7 @@ def main():
           '- DMA throughput in bytes/cycle = successful transferred words × 4 / measured workload cycles. Converting to bytes/second requires an explicitly assumed or validated clock frequency.',
           '- Lower interruption is useful only while preserving the same denial and old-operation completion contract. A permanent stall may prevent commit indefinitely.','',
           '## Reproduction and limitations','',
-          'See [reproduction instructions](reproduce.md), [architecture](architecture.md), [requirements/evidence matrix](evidence-matrix.md), and [student walkthrough](student-guide.md). The required output is a simulated RTL system. No board, power result, physical timing, secure boot, independent reset, cache coherence, standard-bus compliance, or claim of a new security mechanism is included.','']
+          'See [reproduction instructions](reproduce.md), [architecture](architecture.md), [requirements/evidence matrix](evidence-matrix.md), and [implementation walkthrough](walkthrough.md). The required output is a simulated RTL system. No board, power result, physical timing, secure boot, independent reset, cache coherence, standard-bus compliance, or claim of a new security mechanism is included.','']
     (DOC/'results.md').write_text('\n'.join(out),encoding='utf-8')
     print('Report generated after current-source evidence validation')
 if __name__=='__main__':main()

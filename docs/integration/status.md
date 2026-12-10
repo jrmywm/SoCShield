@@ -12,11 +12,9 @@
 | WP5 integration checks | PASS 12-check entry point: three component simulations, six formal tasks, and semantic rejection of three mutants (early completion, address aliasing, wrong response owner). Root independently reran delegated component/formal work. CPU SRAM and DMA transactions are checked by an independent scoreboard. |
 | WP6 evaluation | PASS 34 current-source runs: 24 deterministic mode/gap/CPU-access/stall cases and 10 seeded endpoint-stall cases. Final report verifies source hashes and derives active-job gaps separately from raw gaps including software idle time. |
 | WP7 implementation | SKY130 HD mapped-area comparison independently rerun PASS for firewall/control wrapper: stop 29,577.1168 µm², shadow 42,024.0544 µm² (+42.1%). Native STA was unavailable; no timing, power, placement/routing, or physical FPGA claim. |
-| WP8 report/package | Editable report, figures, architecture, requirements matrix, register documentation, student guide, pinned setup and reproduction/package commands provided. Package generation validates source/evidence freshness, archive integrity, and internal/external SHA-256 checksums. |
+| WP8 report/package | Editable report, figures, architecture, requirements matrix, register documentation, implementation walkthrough, pinned setup and reproduction/package commands provided. Package generation validates source/evidence freshness, archive integrity, and internal/external SHA-256 checksums. |
 
 ## Current evidence
-
-5 November 2026 presentation update: `demo-story.md` maps a five-minute default-deny, grant, revoke and regrant demonstration to the existing firmware checks. It includes defense questions, evidence boundaries and the important distinction between out-of-region denials and revocation effects in the 1,024-word workload. Reviewed against `firmware/main.c`, the student guide and evidence matrix. Documentation-only change; no new simulation or formal results claimed. Browser interaction review remains outstanding.
 
 2 November 2026 visual update: ten schematic views were exported from unchanged firewall/MMIO RTL with Yosys and Graphviz 14.1.3 via pinned Viz.js 3.25.0. Unedited DOT, rendered SVG, export recipes, logs, RTLIL JSON and source/output hashes are available. The architecture overview is explicitly labeled AI-assisted, while these circuit views are tool-generated. See `docs/integration/schematics.md` and `docs/integration/figures/schematics/manifest.json`. This adds structural visualization, not new functional/security proof claims.
 
@@ -31,7 +29,7 @@
 - `build/soc/mapped/report.json`: mapped block cost, source and library hashes; timing explicitly unavailable.
 - `build/soc/frontend-runs/`: timestamped runs launched from the browser interface.
 - `evidence/integration/`: compact tracked results for review without a full rebuild.
-- `docs/integration/results.md`: generated measured report; `reproduce.md`, `evidence-matrix.md`, `decisions.md`, `student-guide.md`: interpretation and reproduction.
+- `docs/integration/results.md`: generated measured report; `reproduce.md`, `evidence-matrix.md`, `decisions.md`, `walkthrough.md`: interpretation and reproduction.
 - `deliverables/SoCShield-RISC-V-source-and-evidence.zip` and `.zip.sha256`: generated source/evidence package, produced by `scripts/package_soc.py`.
 
 ## Remaining limitations and continuation
