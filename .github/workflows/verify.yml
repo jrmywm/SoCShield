@@ -1,0 +1,32 @@
+name: Verify SoCShield
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      OSS_CAD_SUITE_RELEASE: 2026-10-29
+      OSS_CAD_SUITE_FILE: oss-cad-suite-linux-x64-20261029.tgz
+      OSS_CAD_SUITE_SHA256: ae6f7f11eeaf7c504762f1b812d28654a61cbb965f76ecda7aeb8306b1d015eb
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned OSS CAD Suite
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/$OSS_CAD_SUITE_FILE" \
+            "https://github.com/YosysHQ/oss-cad-suite-build/releases/download/$OSS_CAD_SUITE_RELEASE/$OSS_CAD_SUITE_FILE"
+          echo "$OSS_CAD_SUITE_SHA256  $RUNNER_TEMP/$OSS_CAD_SUITE_FILE" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/$OSS_CAD_SUITE_FILE" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/oss-cad-suite/bin" >> "$GITHUB_PATH"
+      - name: Simulations, formal proofs and rejected faulty designs
+        run: bash scripts/verify_linux.sh
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: socshield-linux-verification
+          path: build/linux
