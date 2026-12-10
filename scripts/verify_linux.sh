@@ -155,4 +155,33 @@ integration_mutant response_owner rtl/soc/shared_sram.sv \
     'owner <= grant_d;' 'owner <= !grant_d;' \
     rtl/soc/shared_sram.sv tb/soc/tb_shared.sv
 
+echo "== Liveness"
+for task in firewall stop_request stop_drain shadow_request shadow_drain; do
+    prove "live_$task" "$ROOT/formal/live" live.sby "$task"
+done
+
+# Liveness must fail for a design that can deadlock, under the same fairness
+# assumptions (so the assumptions are not contradictory), and must fail when
+# a needed fairness assumption is removed.
+live_expect_failure() {
+    local name=$1 task=$2 file=$3 old=$4 new=$5 dir="$OUT/mutants/$1"
+    mkdir -p "$dir/rtl" "$dir/formal/live"
+    cp formal/live/*.sv formal/live/live.sby "$dir/formal/live/"
+    cp rtl/firewall.sv rtl/firewall_update.sv "$dir/rtl/"
+    mutate "$ROOT/$file" "$dir/$file" "$old" "$new"
+    if (cd "$dir/formal/live" && sby -f -d run live.sby "$task") > "$dir/formal.log" 2>&1; then
+        die "liveness accepted $name"
+    fi
+    grep -q '^FAIL' "$dir/formal/live/run/status" || die "$name: no liveness failure ($(cat "$dir/formal/live/run/status"))"
+    ok "liveness failure $name detected"
+}
+live_expect_failure stuck_response firewall rtl/firewall.sv \
+    'WAIT_RSP: if (mem_rsp_valid) begin' "WAIT_RSP: if (mem_rsp_valid && 1'b0) begin"
+live_expect_failure stuck_drain stop_drain rtl/firewall_update.sv \
+    'DRAIN: if(state==IDLE) begin' "DRAIN: if(state==IDLE && 1'b0) begin"
+live_expect_failure stuck_switch shadow_drain rtl/firewall_update.sv \
+    'DRAIN: if(state==IDLE) begin' "DRAIN: if(state==IDLE && 1'b0) begin"
+live_expect_failure no_response_fairness firewall formal/live/firewall_live.sv \
+    'assume property (s_eventually (!rsp_valid || rsp_ready));' '// fairness removed'
+
 echo "All $pass checks passed. Logs: build/linux"

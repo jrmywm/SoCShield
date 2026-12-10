@@ -1,0 +1,30 @@
+[tasks]
+firewall
+stop_request
+stop_drain
+shadow_request
+shadow_drain
+
+[options]
+mode live
+
+[engines]
+aiger suprove
+
+[script]
+firewall: read -sv firewall.sv
+firewall: read -formal firewall_live.sv
+firewall: prep -top firewall_live
+~firewall: read -sv firewall_update.sv
+~firewall: read -formal update_live.sv
+stop_request: chparam -set SHADOW 0 -set CHECK 0 update_live
+stop_drain: chparam -set SHADOW 0 -set CHECK 1 update_live
+shadow_request: chparam -set SHADOW 1 -set CHECK 0 update_live
+shadow_drain: chparam -set SHADOW 1 -set CHECK 1 update_live
+~firewall: prep -top update_live
+
+[files]
+firewall: ../../rtl/firewall.sv
+firewall: firewall_live.sv
+~firewall: ../../rtl/firewall_update.sv
+~firewall: update_live.sv
