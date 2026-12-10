@@ -46,6 +46,10 @@ Start with [the specification](docs/spec.md), [verification scope](docs/verifica
 - `scripts/package.py`: checks that proof inputs match the distributed source and creates a compact archive with a checksum manifest.
 - `build/`: generated logs, traces, metrics, source hashes, and formal status files.
 
+## Reproduce on Linux
+
+With OSS CAD Suite release **2026-10-29** on `PATH`, run `bash scripts/verify_linux.sh` from the project root. It runs the component simulations, all firewall, update and integration formal jobs, and the nine deliberately broken designs, which must each be rejected. GitHub Actions runs the same script on every push (`.github/workflows/verify.yml`). The firmware-level SoC run is not included because it also needs the RISC-V compiler.
+
 ## Reproduce on Windows
 
 The local tools are OSS CAD Suite release **2026-10-29** from the official [YosysHQ release](https://github.com/YosysHQ/oss-cad-suite-build/releases/tag/2026-10-29). Place its extracted `oss-cad-suite` directory under `tools/`, or put equivalent tools on your path. No FPGA toolchain or physical board is required.
