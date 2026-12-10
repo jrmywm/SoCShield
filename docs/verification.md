@@ -28,7 +28,20 @@ Assertions cover:
 
 The `prove` jobs use temporal induction. A successful base case plus induction is an **unbounded proof of these safety assertions**, under the stated model. The depth setting is an induction search parameter, not a claim that only that many future cycles are safe. Separate `bmc` jobs are finite checks: 12 cycles for the static core and 24 for each update architecture. They are not substituted for proof.
 
-Cover jobs seek bounded examples, not proofs of liveness: 24 cycles for the static core and 32 for update variants. They exercise denied completion, both allowed directions, backpressure followed by completion, reset, stalled drain followed by commit, a write followed by later denial, and concurrent shadow configuration/request acceptance. No unconditional completion theorem is claimed.
+Cover jobs seek bounded examples, not proofs of liveness: 24 cycles for the static core and 32 for update variants. They exercise denied completion, both allowed directions, backpressure followed by completion, reset, stalled drain followed by commit, a write followed by later denial, and concurrent shadow configuration/request acceptance. No unconditional completion theorem is claimed; completion is proved only under the fairness assumptions described next.
+
+## Liveness under fairness
+
+`formal/live/` adds liveness proofs (SymbiYosys `live` mode, `suprove` engine). Small harnesses wrap the unchanged RTL, which is read without `FORMAL`, and observe only its ports. They assume reset in the first modelled cycle and three fairness conditions: memory eventually accepts a presented request, memory eventually returns a response that is awaited, and the upstream consumer eventually accepts a presented response. Requests, addresses, policy values, update and commit commands, and later resets are otherwise unconstrained.
+
+Under those assumptions, five jobs prove:
+
+- Static firewall: every accepted request eventually receives its response (allowed or denied).
+- Each update scheme: every accepted request eventually receives its response, also across policy updates.
+- Stop-and-program: every drain started by an update eventually ends, so the policy becomes programmable.
+- Inactive-bank programming: every accepted commit is eventually acknowledged, so the bank switch happens.
+
+The trusted controller is not required to finish programming or to commit, so these jobs do not claim that an update completes; they claim that the firewall never blocks one indefinitely. `scripts/verify_linux.sh` also checks that the proofs are not vacuous: designs whose response path or drain can stall forever, and a harness without response-side fairness, must each fail liveness under otherwise identical assumptions.
 
 ## Deliberate faults
 
