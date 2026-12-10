@@ -60,4 +60,4 @@ Mapping uses the pinned SKY130 HD typical 25 °C / 1.8 V Liberty and identical Y
 
 ## Reproduction and limitations
 
-See [reproduction instructions](reproduce.md), [architecture](architecture.md), [requirements/evidence matrix](evidence-matrix.md), and [student walkthrough](student-guide.md). The required output is a simulated RTL system. No board, power result, physical timing, secure boot, independent reset, cache coherence, standard-bus compliance, or claim of a new security mechanism is included.
+See [reproduction instructions](reproduce.md), [architecture](architecture.md), [requirements/evidence matrix](evidence-matrix.md), and [implementation walkthrough](walkthrough.md). The required output is a simulated RTL system. No board, power result, physical timing, secure boot, independent reset, cache coherence, standard-bus compliance, or claim of a new security mechanism is included.
